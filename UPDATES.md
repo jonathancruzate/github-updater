@@ -24,3 +24,42 @@
 - 2026-11-03 05:22 — craft-anything: new tag v0.3.0 — watched (no asset download)
 - 2026-11-03 05:23 — craft-launcher: v0.14.0 — mirrored
 - 2026-11-03 05:25 — mcclipface: 3.1.1 — watched — up to date (installed 3.1.1)
+- 2026-11-05 05:22 — craft-launcher: v0.14.1 — mirrored
+- 2026-11-06 05:22 — craft-anything: new tag v0.4.0 — watched (no asset download)
+- 2026-11-07 05:24 — craft-anything: new tag v0.5.0 — watched (no asset download)
+- 2026-11-07 05:24 — craft-launcher: v0.16.0 — mirrored
+- 2026-11-08 05:28 — craft-launcher: ERROR HTTP Error 504: Gateway Time-out
+- 2026-11-09 05:23 — craft-launcher: v0.16.1 — mirrored
+- 2026-11-10 05:24 — craft-anything: new tag v0.6.0 — watched (no asset download)
+- 2026-11-10 05:24 — craft-launcher: v0.18.0 — mirrored
+- 2026-11-10 05:27 — mcclipface: 3.1.2 — UPDATE AVAILABLE — installed 3.1.1, latest 3.1.2; install held for Jonathan's decision (watch only, never auto-installed)
+- 2026-11-11 05:23 — craft-launcher: v0.19.0 — mirrored
+- 2026-11-12 05:23 — rea: new tag rea-agents-6.9.0 — watched (no asset download)
+- 2026-11-12 05:23 — craft-anything: new tag v0.6.1 — watched (no asset download)
+- 2026-11-12 05:23 — craft-launcher: v0.19.2 — mirrored
+- 2026-11-13 05:26 — mcclipface: 3.4.0 — UPDATE AVAILABLE — installed 3.1.1, latest 3.4.0; install held for Jonathan's decision (watch only, never auto-installed)
+- 2026-11-14 05:26 — mcclipface: 4.0.0 — UPDATE AVAILABLE — installed 3.1.1, latest 4.0.0; install held for Jonathan's decision (watch only, never auto-installed)
+- 2026-11-15 05:23 — gallery-dl: v1.32.20 — installed gallery-dl 1.32.20 via wheel (was 1.32.19; prior release stays in the mirror for rollback)
+- 2026-11-17 00:11 — mcclipface: 4.0.1 — installed skill 4.0.1 (was 3.1.1; SKILL.md + 5 reference file(s), install ID preserved, previous kept as .prev)
+- 2026-11-17 00:20 — rea: rea-agents-6.9.0 — installed rea-agents 6.9.0 via npm (was 6.3.0)
+- 2026-11-17 00:21 — craft-anything: v0.6.1 — mirrored
+- 2026-11-17 05:24 — rea: rea-agents-6.9.0 — installed rea-agents 6.9.0 via npm (was 6.9.0)
+- 2026-11-17 05:24 — craft-anything: v0.6.1 — mirrored
+- 2026-11-18 05:23 — mcclipface: 4.0.3 — installed skill 4.0.3 (was 4.0.1; SKILL.md + 5 reference file(s), install ID preserved, previous kept as .prev)
+- 2026-11-19 05:23 — jadx: ERROR [Errno 2] No such file or directory: '/home/hatch/workspace/github-updater/installs/jadx-1.5.7' -> '/home/hatch/workspace/metamuse-widget/tools/jadx'
+- 2026-11-19 05:24 — mcclipface: 4.0.4 — installed skill 4.0.4 (was 4.0.3; SKILL.md + 5 reference file(s), install ID preserved, previous kept as .prev)
+- 2026-11-19 05:25 — jadx: v1.5.7 — installed jadx 1.5.7 at /home/hatch/workspace/github-updater/installs/jadx-1.5.7 (live path repointed, previous kept)
+- 2026-11-20 05:23 — rea: rea-agents-6.10.1 — installed rea-agents 6.10.1 via npm (was 6.9.0)
+- 2026-11-20 05:24 — mcclipface: 4.0.6 — installed skill 4.0.6 (was 4.0.4; SKILL.md + 5 reference file(s), install ID preserved, previous kept as .prev)
+- 2026-11-21 05:23 — gallery-dl: v1.32.21 — installed gallery-dl 1.32.21 via wheel (was 1.32.20; prior release stays in the mirror for rollback)
+- 2026-11-24 05:23 — muse-widget: v5.3.2 — mirrored
+- 2026-11-24 05:23 — yt-dlp: 2026.11.23 — installed yt-dlp 2026.11.23 (previous kept as yt-dlp.prev)
+- 2026-11-24 05:24 — mcclipface: ERROR HTTP Error 404: Not Found
+- 2026-11-25 05:24 — craft-launcher: v0.20.1 — installed (extracted) craft-launcher v0.20.1 at /home/hatch/workspace/github-updater/installs/craft-launcher-0.20.1 (previous kept as .prev)
+- 2026-11-25 05:25 — mcclipface: ERROR HTTP Error 404: Not Found
+- 2026-11-26 05:23 — craft-launcher: v0.20.3 — installed (extracted) craft-launcher v0.20.3 at /home/hatch/workspace/github-updater/installs/craft-launcher-0.20.3 (previous kept as .prev)
+- 2026-11-26 05:25 — mcclipface: ERROR HTTP Error 404: Not Found
+- 2026-11-27 05:25 — mcclipface: ERROR HTTP Error 404: Not Found
+- 2026-11-28 05:24 — mcclipface: ERROR HTTP Error 404: Not Found
+- 2026-11-29 05:23 — craft-launcher: v0.20.4 — installed (extracted) craft-launcher v0.20.4 at /home/hatch/workspace/github-updater/installs/craft-launcher-0.20.4 (previous kept as .prev)
+- 2026-11-29 05:24 — mcclipface: ERROR HTTP Error 404: Not Found
