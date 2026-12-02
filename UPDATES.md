@@ -63,3 +63,9 @@
 - 2026-11-28 05:24 — mcclipface: ERROR HTTP Error 404: Not Found
 - 2026-11-29 05:23 — craft-launcher: v0.20.4 — installed (extracted) craft-launcher v0.20.4 at /home/hatch/workspace/github-updater/installs/craft-launcher-0.20.4 (previous kept as .prev)
 - 2026-11-29 05:24 — mcclipface: ERROR HTTP Error 404: Not Found
+- 2026-11-30 05:23 — muse-widget: v5.3.5 — mirrored
+- 2026-11-30 05:25 — rea: rea-agents-7.0.0 — installed rea-agents 7.0.0 via npm (was 6.10.1)
+- 2026-11-30 05:26 — craft-launcher: v0.20.5 — installed (extracted) craft-launcher v0.20.5 at /home/hatch/workspace/github-updater/installs/craft-launcher-0.20.5 (previous kept as .prev)
+- 2026-11-30 05:31 — mcclipface: 5.2.0 — installed skill 5.2.0 (was 4.0.6; SKILL.md + 5 reference file(s), install ID preserved, previous kept as .prev)
+- 2026-12-01 05:24 — craft-launcher: v0.20.7 — installed (extracted) craft-launcher v0.20.7 at /home/hatch/workspace/github-updater/installs/craft-launcher-0.20.7 (previous kept as .prev)
+- 2026-12-01 05:25 — mcclipface: 5.2.3 — installed skill 5.2.3 (was 5.2.0; SKILL.md + 5 reference file(s), install ID preserved, previous kept as .prev)
