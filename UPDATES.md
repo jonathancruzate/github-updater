@@ -69,3 +69,7 @@
 - 2026-11-30 05:31 — mcclipface: 5.2.0 — installed skill 5.2.0 (was 4.0.6; SKILL.md + 5 reference file(s), install ID preserved, previous kept as .prev)
 - 2026-12-01 05:24 — craft-launcher: v0.20.7 — installed (extracted) craft-launcher v0.20.7 at /home/hatch/workspace/github-updater/installs/craft-launcher-0.20.7 (previous kept as .prev)
 - 2026-12-01 05:25 — mcclipface: 5.2.3 — installed skill 5.2.3 (was 5.2.0; SKILL.md + 5 reference file(s), install ID preserved, previous kept as .prev)
+- 2026-12-03 05:26 — mcclipface: 5.2.5 — installed skill 5.2.5 (was 5.2.3; SKILL.md + 5 reference file(s), install ID preserved, previous kept as .prev)
+- 2026-12-04 05:23 — muse-widget: v5.3.6 — mirrored
+- 2026-12-05 05:23 — gallery-dl: v1.32.22 — install FAILED (pip: ERROR: Cannot uninstall urllib3 2.0.7, RECORD file not found. Hint: The package was installed by debian.)
+- 2026-12-05 05:24 — mcclipface: 5.2.6 — installed skill 5.2.6 (was 5.2.5; SKILL.md + 5 reference file(s), install ID preserved, previous kept as .prev)
