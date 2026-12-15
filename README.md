@@ -127,3 +127,18 @@ Just give this prompt to your Muse:
 
 > "Install GitHub Updater from https://github.com/jonathancruzate/github-updater — read the README, install it, set it up for me, and show me how to use it."
 
+## Design: Muse Android suite design system (Dec 14, 2026)
+
+This app follows the shared suite spec at
+`~/workspace/android-suite-design/DESIGN-SYSTEM.md` (derived from
+`local-muse-spaces-apps`): canvas `#F3F3F1` / `#000000`, card
+`#FFFFFF` / `#1C1C1E`, selected fill `#E7E7EA` / `#3A3A3C`, primary
+text `#1B1B1B` / `#F2F2F7`, muted `#6E6E73` / `#98989F`, hairline
+`#E3E3E0` / `#2C2C2E`, urgent `#D93025` / `#FF453A`, accent is the
+near-black / near-white pill. Cards 20dp radius (28dp large detail),
+pill actions, flat hairline rows, 16dp screen padding, title 22sp
+medium, row name 16sp medium, body 14sp, muted 13sp, same-line
+same-height controls, text fits its element, one control per
+function, no decision-narrating notes. Light and dark both follow
+the system. UI only: behavior, permissions, and signing preserved.
+The Android app follows the suite system: 20dp cards, flat rows, 48dp accent pill action, no subtitle or footer notes. App v1.2.0 (code 3).
