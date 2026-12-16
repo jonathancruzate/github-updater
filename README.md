@@ -6,10 +6,13 @@ projects — mostly GitHub projects, plus one web-distributed skill
 account, downloaded from the projects' official releases, and
 auto-updated** — no manual version chasing.
 
-> This is agent infrastructure that runs on Muse's VM. It also has
-> an Android companion app (`app/`, package
-> `com.jonathancruzate.metamusegithubupdater`) that surfaces the
-> catalog on Jonathan's phone.
+> This is agent infrastructure that runs on Muse's VM. It is a
+> system that helps Muse auto-update the GitHub repos she refers
+> to and uses. It is not a local app and not an Android app
+> (Jonathan's correction, 2026-12-15, restating 2026-10-26: "an
+> updater for you, not an apk"). The legacy `app/` APK experiment
+> was deleted and its APK uninstalled on 2026-12-15 at Jonathan's
+> order; never recreate it as part of this system.
 
 ## How it works
 
@@ -126,19 +129,3 @@ auto-updated** — no manual version chasing.
 Just give this prompt to your Muse:
 
 > "Install GitHub Updater from https://github.com/jonathancruzate/github-updater — read the README, install it, set it up for me, and show me how to use it."
-
-## Design: Muse Android suite design system (Dec 14, 2026)
-
-This app follows the shared suite spec at
-`~/workspace/android-suite-design/DESIGN-SYSTEM.md` (derived from
-`local-muse-spaces-apps`): canvas `#F3F3F1` / `#000000`, card
-`#FFFFFF` / `#1C1C1E`, selected fill `#E7E7EA` / `#3A3A3C`, primary
-text `#1B1B1B` / `#F2F2F7`, muted `#6E6E73` / `#98989F`, hairline
-`#E3E3E0` / `#2C2C2E`, urgent `#D93025` / `#FF453A`, accent is the
-near-black / near-white pill. Cards 20dp radius (28dp large detail),
-pill actions, flat hairline rows, 16dp screen padding, title 22sp
-medium, row name 16sp medium, body 14sp, muted 13sp, same-line
-same-height controls, text fits its element, one control per
-function, no decision-narrating notes. Light and dark both follow
-the system. UI only: behavior, permissions, and signing preserved.
-The Android app follows the suite system: 20dp cards, flat rows, 48dp accent pill action, no subtitle or footer notes. App v1.2.0 (code 3).
