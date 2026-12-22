@@ -1,0 +1,305 @@
+{
+ "hosts": {
+  "vm": {
+   "channels": [
+    {
+     "channel": "registry",
+     "how": "cd ~/workspace/github-updater && python3 updater.py",
+     "tools": [
+      "yt-dlp",
+      "gallery-dl",
+      "jadx",
+      "rea (rea-agents)",
+      "craft-launcher (extract under installs/)",
+      "mcclipface",
+      "muse-widget (mirror)",
+      "craft-anything (mirror)",
+      "watch-only source projects"
+     ]
+    },
+    {
+     "channel": "npm-global",
+     "how": "npm outdated -g --prefix ~/.npm-global --cache ~/.cache/npm-updater, then install each outdated package ONE AT A TIME: npm install -g --prefix ~/.npm-global --cache ~/.cache/npm-updater <pkg>@latest; probe; roll back with <pkg>@<old-version> on probe failure. Cache must live on the home disk, never /tmp (512 MB tmpfs filled mid-install 2026-12-22 and broke packages). Parallel/batch installs collide (ENOTEMPTY rename against npm's .<pkg>-XXXX temp dirs); on ENOTEMPTY, remove the stale temp dir under the scope folder and retry that one package. markdownlint-cli cannot global-install on this filesystem (EPERM chown on run-con): stage it with npm install --prefix ~/.cache/npm-stage markdownlint-cli@latest, copy the package into ~/.npm-global/lib/node_modules/markdownlint-cli with the staged dependencies nested in its node_modules, symlink ~/.npm-global/bin/markdownlint, probe.",
+     "prefix": "~/.npm-global",
+     "tools": [
+      {
+       "bin": "bw",
+       "pkg": "@bitwarden/cli",
+       "probe": "bw --version"
+      },
+      {
+       "bin": "cardpointers",
+       "pkg": "@cardpointers/cli",
+       "probe": "cardpointers --version"
+      },
+      {
+       "bin": "playwright-mcp",
+       "pkg": "@playwright/mcp",
+       "probe": "playwright-mcp --help"
+      },
+      {
+       "bin": "shop",
+       "pkg": "@shopify/shop-cli",
+       "probe": "shop --version"
+      },
+      {
+       "bin": "smartthings",
+       "pkg": "@smartthings/cli",
+       "probe": "smartthings --version"
+      },
+      {
+       "bin": "context7-mcp",
+       "pkg": "@upstash/context7-mcp",
+       "probe": "context7-mcp --help"
+      },
+      {
+       "bin": "markdownlint",
+       "note": "bin symlink was dangling on 2026-12-22 (package missing); reinstall heals it",
+       "pkg": "markdownlint-cli",
+       "probe": "markdownlint --version"
+      },
+      {
+       "bin": "ob",
+       "pkg": "obsidian-headless",
+       "probe": "ob --version"
+      },
+      {
+       "bin": "rea",
+       "note": "also registry-managed; either channel updating it is fine, never both fighting in one run: registry leg runs first, npm leg then sees it current",
+       "pkg": "rea-agents",
+       "probe": "rea --version"
+      },
+      {
+       "pkg": "agent-browser",
+       "bin": "agent-browser",
+       "probe": "agent-browser --version",
+       "note": "found installed 0.45.1 in the 2026-12-22 census; enrolled then"
+      },
+      {
+       "pkg": "chrome-devtools-mcp",
+       "bin": "chrome-devtools-mcp",
+       "probe": "chrome-devtools-mcp --help",
+       "note": "found installed 1.17.0 in the 2026-12-22 census; enrolled then"
+      }
+     ]
+    },
+    {
+     "channel": "uv",
+     "how": "~/.local/bin/uv self update, then ~/.local/bin/uv tool upgrade --all; probe each tool",
+     "tools": [
+      {
+       "bin": "agentring",
+       "pkg": "agentring",
+       "probe": "agentring --version"
+      }
+     ]
+    },
+    {
+     "channel": "rustup",
+     "how": "~/.cargo/bin/rustup update stable; probe rustc --version",
+     "tools": [
+      "rustc/cargo stable toolchain"
+     ]
+    },
+    {
+     "channel": "standalone-binary",
+     "how": "Check the upstream repo's latest release; when newer, download the linux x86_64 asset, verify size/sha256 when published, swap atomically keeping .prev, probe, roll back on probe failure. Tools with a verified self-update command use it instead.",
+     "tools": [
+      {
+       "bin": "agy",
+       "note": "self-updates in normal use; verify the version moved or is current, never fight its updater",
+       "probe": "agy --version",
+       "repo": "Antigravity CLI (Google)"
+      },
+      {
+       "bin": "gemini-api",
+       "probe": "gemini-api --version",
+       "repo": "gemini-api CLI (custom.gemini connector)"
+      },
+      {
+       "bin": "rclone",
+       "probe": "rclone version",
+       "repo": "rclone/rclone",
+       "self_update": "rclone selfupdate"
+      },
+      {
+       "bin": "age + age-keygen",
+       "path": "~/workspace/bin/age",
+       "probe": "age --version",
+       "repo": "FiloSottile/age"
+      },
+      {
+       "bin": "eza",
+       "probe": "eza --version",
+       "repo": "eza-community/eza"
+      },
+      {
+       "bin": "just",
+       "probe": "just --version",
+       "repo": "casey/just"
+      },
+      {
+       "bin": "htmlq",
+       "probe": "htmlq --version",
+       "repo": "mgdm/htmlq"
+      },
+      {
+       "bin": "miniserve",
+       "probe": "miniserve --version",
+       "repo": "svenstaro/miniserve"
+      },
+      {
+       "bin": "pandoc",
+       "probe": "pandoc --version",
+       "repo": "jgm/pandoc"
+      },
+      {
+       "bin": "tealdeer",
+       "probe": "tldr --version",
+       "repo": "tealdeer-rs/tealdeer"
+      },
+      {
+       "bin": "websocat",
+       "probe": "websocat --version",
+       "repo": "vi/websocat"
+      },
+      {
+       "bin": "xh",
+       "probe": "xh --version",
+       "repo": "ducaale/xh"
+      },
+      {
+       "bin": "ghealth",
+       "path": "~/workspace/bin/ghealth",
+       "probe": "ghealth --help",
+       "repo": "Google Health CLI (custom.google-health)"
+      }
+     ]
+    }
+   ],
+   "excluded": [
+    {
+     "what": "dd-cli",
+     "why": "DoorDash lane retired 2026-12-09; never update or revive"
+    },
+    {
+     "what": "~/.local/bin pip-script entries and ~/.local/lib site-packages",
+     "why": "libraries and dependency scripts, not repo tools; only named CLI tools update (gallery-dl via registry)"
+    },
+    {
+     "what": "debroot tools (bat, fd, fzf via ~/.local/debroot)",
+     "why": "apt-extracted; update by re-extracting the current Debian package when the census finds them stale, staged if that lane is unclear"
+    }
+   ],
+   "label": "Muse VM (/home/hatch)"
+  },
+  "vps": {
+   "channels": [
+    {
+     "channel": "registry-deploy",
+     "how": "Deploy the VM registry's vetted current install to the VPS copy: verify the mirrored tarball sha256 against state.json, unpack beside the live copy, probe --version, swap keeping the previous copy, keep the ~/.local/bin symlink pointing at the live copy",
+     "tools": [
+      {
+       "bin": "artcraft-launcher",
+       "note": "was 0.13.0 on the VPS vs 0.21.0 in the VM registry on 2026-12-22: the manual-deploy gap this catalog closes",
+       "path": "~/artcraft-launcher",
+       "probe": "artcraft-launcher --version"
+      },
+      {
+       "bin": "craft-anything-cli",
+       "note": "source build: when upstream ships a newer release/tag than the checkout, pull and rebuild only when the box guard passes with headroom (build is heavy; disk was 76% on 2026-12-22), otherwise skip-and-stage; a linux x86_64 release asset, if upstream ships one, replaces the source build",
+       "path": "~/craft-anything (source checkout)",
+       "probe": "craft-anything-cli --version"
+      }
+     ]
+    },
+    {
+     "channel": "uv",
+     "how": "~/.local/bin/uv self update, then ~/.local/bin/uv tool upgrade --all; probe each tool",
+     "tools": [
+      {
+       "bin": "agentring",
+       "pkg": "agentring",
+       "probe": "agentring --version"
+      },
+      {
+       "bin": "basic-memory / bm",
+       "pkg": "basic-memory",
+       "probe": "basic-memory --version"
+      }
+     ]
+    },
+    {
+     "channel": "pip-user",
+     "how": "python3 -m pip install --user --upgrade <pkg>; probe; roll back to the recorded version on probe failure",
+     "tools": [
+      {
+       "bin": "git-filter-repo",
+       "pkg": "git-filter-repo",
+       "probe": "git-filter-repo --version"
+      }
+     ]
+    },
+    {
+     "channel": "standalone-binary",
+     "how": "Check the upstream repo's latest release; when newer, download the linux x86_64 asset, verify size/sha256 when published, swap atomically keeping .prev, probe, roll back on probe failure. /usr/local/bin copies use sudo (verified passwordless 2026-12-22).",
+     "tools": [
+      {
+       "bin": "agy",
+       "note": "self-updates in normal use; verify current, never fight its updater",
+       "probe": "agy --version"
+      },
+      {
+       "bin": "gh",
+       "probe": "gh --version",
+       "repo": "cli/cli"
+      },
+      {
+       "bin": "age + age-keygen",
+       "path": "/usr/local/bin/age",
+       "probe": "age --version",
+       "repo": "FiloSottile/age"
+      }
+     ]
+    },
+    {
+     "channel": "apt-timer-verify",
+     "how": "systemctl list-timers: apt-daily.timer and apt-daily-upgrade.timer active. System packages are theirs; this leg only verifies and reports a dead timer as a heal item",
+     "tools": [
+      "Debian system packages incl. Chrome"
+     ]
+    }
+   ],
+   "excluded": [
+    {
+     "what": "musegadget (/usr/local/bin, /opt/musegadget venv)",
+     "why": "the gadget service itself; updating it restarts the lane this leg runs on. Update only deliberately, never from this nightly leg"
+    },
+    {
+     "what": "antigravity (/opt/Antigravity-x64)",
+     "why": "desktop app with its own update path; verify version in census, stage if stale"
+    },
+    {
+     "what": "rustup with no default toolchain",
+     "why": "not an installed toolchain; do not install one from this leg"
+    },
+    {
+     "what": "relay/service node and python dependencies",
+     "why": "service dependencies, not repo tools; their owning skills govern them"
+    }
+   ],
+   "label": "Hetzner VPS (/home/muse, gadget homelink-fc4edd)"
+  }
+ },
+ "purpose": "Repo tools installed on the Muse VM and the Hetzner VPS, and the channel that auto-updates each one. registry.json stays the Repos-space catalog; this file is the host-install catalog the nightly github-repo-nightly Part 2 run executes against. Jonathan's order 2026-12-22: the repo tools installed on the VPS and the VM are auto-updated, no holds, no per-update asking (extending his 2026-11-17 always-auto-install order beyond the VM registry).",
+ "rules": [
+  "Every tool below updates automatically on the nightly run when a newer version exists on its channel. Routine updates are silent; failures surface.",
+  "Probe before the update sticks: record the old version, update, run the probe, and roll back to the recorded version (package channel) or the kept previous copy (binary/tarball) when the probe fails. A failed probe is a surfaced failure, never a silent keep.",
+  "Census both hosts every run (VM ~/.local/bin + ~/.npm-global + uv tools; VPS ~/.local/bin + uv tools + /usr/local/bin). A repo tool found installed but missing from this catalog and registry.json is added to this catalog with its channel in the same run and updated from then on; if its channel cannot be determined, it is staged with the reason, never silently ignored. A dangling symlink or missing package behind a bin entry is a defect to heal by reinstalling on its channel.",
+  "Skip-and-stage per item: one blocked tool never stalls the rest. Rate-limit stops, account locks, and approval-gated steps stop that item only and are recorded.",
+  "Never update through this catalog: OS/system packages (the VPS apt-daily-upgrade timer owns those; verify the timer is active, do not duplicate it), Chrome or relay/service dependencies, Python site-packages libraries (only named CLI tools), phone apps (Obtainium owns those), or a toolchain that is not actually installed (VPS rustup has no default toolchain; do not install one).",
+  "VPS leg runs through the Muse gadget homelink-fc4edd system.run (SSH is the fallback lane), only when the box guard passes: load not in the teens and MemAvailable at least 800 MB. Busy means skip-and-stage to the next night, never retry-loop."
+ ],
+ "updated": "2026-12-22",
+ "version": 1
+}

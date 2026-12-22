@@ -52,12 +52,21 @@ auto-updated** — no manual version chasing.
     preserved, previous copy kept as `.prev`). *(McClipFace —
     auto-install is Jonathan's standing order of 2026-11-17,
     superseding the 2026-10-31 ask-first rule)*
-- A daily scheduled run executes it (~05:22 ET). Everything
+- A nightly scheduled run executes it (Part 2 of
+  `github-repo-nightly`, midnight ET). Everything
   auto-installs; routine updates are silent and install failures
   surface. Run history accumulates in `UPDATES.md`; current state
   in `state.json` (local only). Changes to the updater itself
   (registry, engine, this README) are pushed upstream to this
   repo as part of the same run.
+- Both hosts (Jonathan's order, 2026-12-22): the repo tools
+  installed on the VPS and the VM auto-update nightly, not
+  just this registry. `host-tools.json` is the host-install
+  catalog (VM npm-global/uv/rustup/standalone binaries; VPS
+  registry-deploy, uv tools, pip-user, standalone binaries,
+  apt-timer verification), executed by the same Part 2 run
+  with probe-and-rollback on every update and a nightly
+  census that enrolls newly installed repo tools.
 - The unauthenticated GitHub API rate limit on a shared egress is
   easily exhausted, so GitHub tag checks fall back to the API-free
   `/releases/latest` redirect plus direct release downloads.
@@ -120,6 +129,7 @@ auto-updated** — no manual version chasing.
 | File | Purpose |
 | --- | --- |
 | `registry.json` | The catalog — projects, assets, install policies |
+| `host-tools.json` | Host-install catalog — repo tools on the VM and VPS and their auto-update channels |
 | `updater.py` | The engine — check, mirror, verify, install |
 | `UPDATES.md` | Append-only log of everything it has done |
 | `state.json` | Local run state (not published) |
