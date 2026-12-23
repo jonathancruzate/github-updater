@@ -65,21 +65,21 @@
       },
       {
        "bin": "rea",
-       "note": "also registry-managed; either channel updating it is fine, never both fighting in one run: registry leg runs first, npm leg then sees it current",
+       "note": "PINNED 7.2.0 (registry watch policy Dec 22, 2026, diff-review gate in local-rea): npm leg must NOT install rea-agents@latest past the pin; a newer version is surfaced for diff review, then installed at the exact reviewed version",
        "pkg": "rea-agents",
        "probe": "rea --version"
       },
       {
-       "pkg": "agent-browser",
        "bin": "agent-browser",
-       "probe": "agent-browser --version",
-       "note": "found installed 0.45.1 in the 2026-12-22 census; enrolled then"
+       "note": "found installed 0.45.1 in the 2026-12-22 census; enrolled then",
+       "pkg": "agent-browser",
+       "probe": "agent-browser --version"
       },
       {
-       "pkg": "chrome-devtools-mcp",
        "bin": "chrome-devtools-mcp",
-       "probe": "chrome-devtools-mcp --help",
-       "note": "found installed 1.17.0 in the 2026-12-22 census; enrolled then"
+       "note": "found installed 1.17.0 in the 2026-12-22 census; enrolled then",
+       "pkg": "chrome-devtools-mcp",
+       "probe": "chrome-devtools-mcp --help"
       }
      ]
     },
@@ -89,6 +89,7 @@
      "tools": [
       {
        "bin": "agentring",
+       "note": "local-source uv tool (directory ~/workspace/agentring-review/agentring/daemon); that source tree was missing 2026-12-23 so uv tool upgrade --all fails for it - skip-and-stage until source restored, installed v0.2.0 still probes",
        "pkg": "agentring",
        "probe": "agentring --version"
       }
@@ -173,6 +174,21 @@
        "path": "~/workspace/bin/ghealth",
        "probe": "ghealth --help",
        "repo": "Google Health CLI (custom.google-health)"
+      },
+      {
+       "bin": "deskdive",
+       "note": "PINNED v0.4.2 adopted Dec 22, 2026 (scratch/attended lane, custom.deskdive + upstream-deskdive). DO NOT auto-update past v0.4.2: a newer release is a re-vet prompt for Jonathan, never an install. Check latest release and report only, especially whether Windows binaries are signed yet.",
+       "path": "~/workspace/tools/deskdive/v0.4.2/deskdive",
+       "policy": "watch-only-pinned",
+       "probe": "~/workspace/tools/deskdive/v0.4.2/deskdive --version",
+       "repo": "lymvista/DeskDive"
+      },
+      {
+       "bin": "apktool",
+       "note": "found installed 3.0.3 in the 2026-12-23 census (REA repair Dec 22, JAR at ~/workspace/custom-skills/local-rea/tools/apktool_3.0.3.jar, launcher symlinked ~/.local/bin/apktool); enrolled then. Update = new JAR beside live, sha256 verify, repoint launcher, probe, keep previous JAR.",
+       "path": "~/workspace/custom-skills/local-rea/tools/",
+       "probe": "apktool --version",
+       "repo": "iBotPeaches/Apktool"
       }
      ]
     }
@@ -219,6 +235,7 @@
      "tools": [
       {
        "bin": "agentring",
+       "note": "local-source uv tool (directory /opt/fleet/agentring/repo/daemon); that source was missing 2026-12-23 so uv tool upgrade fails for it - skip-and-stage until source restored, installed v0.2.0 still probes",
        "pkg": "agentring",
        "probe": "agentring --version"
       },
@@ -231,7 +248,7 @@
     },
     {
      "channel": "pip-user",
-     "how": "python3 -m pip install --user --upgrade <pkg>; probe; roll back to the recorded version on probe failure",
+     "how": "python3 -m pip install --user --break-system-packages --upgrade <pkg> (VPS python is externally-managed/PEP 668, plain --user is refused, verified 2026-12-23); probe; roll back to the recorded version on probe failure",
      "tools": [
       {
        "bin": "git-filter-repo",
@@ -300,6 +317,6 @@
   "Never update through this catalog: OS/system packages (the VPS apt-daily-upgrade timer owns those; verify the timer is active, do not duplicate it), Chrome or relay/service dependencies, Python site-packages libraries (only named CLI tools), phone apps (Obtainium owns those), or a toolchain that is not actually installed (VPS rustup has no default toolchain; do not install one).",
   "VPS leg runs through the Muse gadget homelink-fc4edd system.run (SSH is the fallback lane), only when the box guard passes: load not in the teens and MemAvailable at least 800 MB. Busy means skip-and-stage to the next night, never retry-loop."
  ],
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "version": 1
 }

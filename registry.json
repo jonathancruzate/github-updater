@@ -62,8 +62,8 @@
       "fork": "jonathancruzate/rea",
       "kind": "tool",
       "asset": "",
-      "note": "Reverse Engineer Anything \u2014 agents + MCP for binary/APK analysis. npm-managed (rea-agents), so a new upstream tag triggers an npm @latest install with a version probe and rollback on failure (auto-install order, 2026-11-17).",
-      "policy": "install-npm",
+      "note": "Reverse Engineer Anything: agents + MCP for binary/APK analysis. npm-managed (rea-agents) and PINNED: policy changed from install-npm (@latest) to watch on Dec 22, 2026 to match the local-rea pin rule, so a new upstream tag is recorded and surfaced for a diff review, then installed at the exact reviewed version. 7.2.0 adopted Dec 22, 2026 after diff review (references/update-diff-review-7.2.0-2026-12-22.md).",
+      "policy": "watch",
       "npm_package": "rea-agents",
       "bin_name": "rea"
     },
@@ -72,8 +72,8 @@
       "name": "Craft Anything",
       "repo": "storytold/craft-anything",
       "kind": "tool",
-      "asset": "",
-      "note": "Craft/build companion to REA \u2014 studies a website, app, game, or file, then recreates it and diffs the result against the original. Early alpha. Per Jonathan's 2026-11-17 always-auto-install order it mirrors release assets automatically when upstream ships them (no asset pattern is set yet, so nothing downloads until one is); its source build and coding-agent setup are still only ever run by Muse deliberately, never by the updater.",
+      "asset": "craft-anything-{ver}-linux-x86_64.tar.gz",
+      "note": "Craft/build companion to REA: studies a website, app, game, or file, then recreates it and diffs the result against the original. Early alpha. Asset pattern set Dec 22, 2026 (mirror had grabbed the FreeBSD aarch64 asset); policy stays mirror, CLI installs are deliberate and checksum-verified (0.7.0 adopted Dec 22, 2026 on the VPS), and coding-agent setup/MCP registration stays gated on the scoped first-use review, never run by the updater.",
       "policy": "mirror"
     },
     {
@@ -137,7 +137,7 @@
       "repo": "Git-FED/MuseAi-Bypass",
       "kind": "source",
       "asset": "",
-      "note": "Third-party catalog of official APIs / public feeds / safer alternatives when a normal route is unavailable (not a bypass tool — its README disclaims defeating auth, paywalls, CAPTCHA, DRM, MFA, geo or rate limits). Mined 2026-11-08 at Jonathan's order: the routes we lacked were built into the public-data connector pack and the Stephany job crawler (see ~/workspace/museai-bypass-mining-2026-11-08.md). Watch only: at add time it had no releases or tags (4 commits, head 868f301), so the watcher records 'no releases' until upstream ships one.",
+      "note": "Third-party catalog of official APIs / public feeds / safer alternatives when a normal route is unavailable (not a bypass tool \u2014 its README disclaims defeating auth, paywalls, CAPTCHA, DRM, MFA, geo or rate limits). Mined 2026-11-08 at Jonathan's order: the routes we lacked were built into the public-data connector pack and the Stephany job crawler (see ~/workspace/museai-bypass-mining-2026-11-08.md). Watch only: at add time it had no releases or tags (4 commits, head 868f301), so the watcher records 'no releases' until upstream ships one.",
       "policy": "watch"
     },
     {
