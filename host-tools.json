@@ -7,14 +7,14 @@
      "how": "cd ~/workspace/github-updater && python3 updater.py",
      "tools": [
       "yt-dlp",
-      "gallery-dl",
       "jadx",
       "rea (rea-agents)",
       "craft-launcher (extract under installs/)",
       "mcclipface",
       "muse-widget (mirror)",
       "craft-anything (mirror)",
-      "watch-only source projects"
+      "watch-only source projects",
+      "gallery-dl (mirror/verify wheel only; install via uv channel)"
      ]
     },
     {
@@ -92,6 +92,12 @@
        "note": "local-source uv tool (directory ~/workspace/agentring-review/agentring/daemon); that source tree was missing 2026-12-23 so uv tool upgrade --all fails for it - skip-and-stage until source restored, installed v0.2.0 still probes",
        "pkg": "agentring",
        "probe": "agentring --version"
+      },
+      {
+       "bin": "gallery-dl",
+       "pkg": "gallery-dl",
+       "probe": "gallery-dl --version",
+       "note": "moved 2026-12-23 from registry pip install-wheel, which broke on Debian urllib3 2.0.7 and left module missing; uv tool install gallery-dl@latest isolated venv (urllib3 2.8.1 inside), nightly uv tool upgrade --all; registry mirrors Codeberg wheel only"
       }
      ]
     },
@@ -200,7 +206,7 @@
     },
     {
      "what": "~/.local/bin pip-script entries and ~/.local/lib site-packages",
-     "why": "libraries and dependency scripts, not repo tools; only named CLI tools update (gallery-dl via registry)"
+     "why": "libraries and dependency scripts, not repo tools; only named CLI tools update (gallery-dl via uv channel)"
     },
     {
      "what": "debroot tools (bat, fd, fzf via ~/.local/debroot)",

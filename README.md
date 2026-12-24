@@ -26,8 +26,11 @@ auto-updated** — no manual version chasing.
   - **install-binary** — atomic swap into `~/.local/bin`, previous
     version kept as `.prev`, new binary must pass its own
     `--version` probe before the swap sticks. *(yt-dlp)*
-  - **install-wheel** — the release wheel is pip-installed (matching
-    how the tool is installed here), then probed. *(gallery-dl)*
+  - **install-wheel** — the release wheel is pip-installed, then
+    probed. *(no current project; gallery-dl left this policy
+    2026-12-23 after pip broke on Debian urllib3 — it now installs
+    as an isolated `uv tool` from PyPI and the registry only
+    mirrors/verifies its Codeberg wheel)*
   - **install-jadx** — versioned unpack; the live tools path is
     repointed only after the new jadx runs. *(jadx, the REA lane's
     decompiler)*
@@ -113,7 +116,11 @@ auto-updated** — no manual version chasing.
   or a substantive upstream change is noticed, not missed.
 - **gallery-dl** upstream moved active development to Codeberg
   (announced in its v1.32.18 release notes); its GitHub repo is a
-  mirror, so it is tracked and downloaded from Codeberg.
+  mirror, so it is tracked and downloaded from Codeberg. Installs
+  run through the uv channel in `host-tools.json`
+  (`uv tool install gallery-dl@latest`, isolated venv; nightly
+  `uv tool upgrade --all`) since 2026-12-23; the registry policy
+  is `mirror`.
 - **PixelBoard** was consolidated into this registry on 2026-10-26
   (retiring the `github-release-radar` hook), then retired from it
   the same evening: Jonathan adopted **Obtainium** on the phone,

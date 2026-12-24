@@ -38,8 +38,8 @@
       "fork": "jonathancruzate/gallery-dl",
       "kind": "tool",
       "asset": "gallery_dl-{ver}-py3-none-any.whl",
-      "note": "Upstream moved active development to Codeberg (announced in the v1.32.18 release notes); the GitHub repo is a mirror now, so releases are tracked and downloaded from Codeberg, the project's official home.",
-      "policy": "install-wheel",
+      "note": "Upstream moved active development to Codeberg (announced in the v1.32.18 release notes); the GitHub repo is a mirror now, so releases are tracked and downloaded from Codeberg, the project's official home. Install channel moved 2026-12-23 to uv tool (isolated venv, PyPI gallery-dl@latest; nightly uv tool upgrade --all): the old pip install-wheel broke on Debian urllib3 2.0.7 (RECORD not found) and left the module missing. Registry now mirrors/verifies the Codeberg wheel only; do not restore install-wheel.",
+      "policy": "mirror",
       "bin_name": "gallery-dl",
       "forge": "codeberg",
       "pip_package": "gallery_dl"
